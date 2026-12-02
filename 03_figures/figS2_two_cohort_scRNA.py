@@ -11,7 +11,7 @@ from scipy import stats
 plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42, "font.size": 6.4,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6})
 ROOT = r"C:\Users\刘宸瑞\Desktop\脂肪因子生信\manuscript\output"
-D = os.path.join(ROOT, "P5-T3_GSE115978复现v1", "data")
+D = r"C:/Users/刘宸瑞/Desktop/脂肪因子生信/manuscript/证据_分析与核查/P5-T3_GSE115978复现v1/data"
 FIG = os.path.join(ROOT, "figures")
 C = dict(blue="#2166a5", red="#b8232f", orange="#e08214", teal="#2a9d8f",
          grey="#7f7f7f", purple="#6b4c9a", light="#d9d9d9", ink="#40566b")
