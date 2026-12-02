@@ -1,0 +1,11 @@
+level	n
+slides_files	950
+slides_unique_cases	470
+slides_unique_samples	671
+rna_files	473
+rna_unique_cases	469
+rna_unique_samples	473
+L1_same_sample_both	472
+L1_cases	468
+L2_patient_only_no_same_sample	1
+L3_slide_cases_without_rna	1

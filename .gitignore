@@ -6,4 +6,11 @@ __pycache__/
 *.png
 !03_figures/*.py
 data/
+!02_analysis/data/
+!02_analysis/data/P2T6bR_response_FULL.csv
+!06_validation/data/
+!06_validation/data/locked_cohort_replication_v3.tsv
+!06_validation/data/locked_cohort_replication_v3_lesion.tsv
+!06_validation/data/pathology_pairing_inventory_v1.tsv
+!06_validation/data/R1_delta_rho_bootstrap.tsv
 output/

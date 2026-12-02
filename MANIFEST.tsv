@@ -1,77 +1,77 @@
 directory	file	description	md5	bytes
-.	.gitignore	版本控制忽略规则	6f2d43ac4b13e666445d2f219e1a0ad5	79
-01_fetch	extract_gtex_bgz.py	GTEx BGZF 分块提取	fd952502912c21d85334736c69497663	8303
+.	.gitignore	版本控制忽略规则	a86fdb241eaf8460d35dae8051eeae70	377
+01_fetch	extract_gtex_bgz.py	GTEx BGZF 分块提取	32f78f4bc1f5e43c18452102a5fd7561	8127
 01_fetch	fetch_ccle_melanoma_lines.py	CCLE 黑色素瘤细胞系 308 基因表达	83db88da35cd0fdd8d9929b879645534	2792
 01_fetch	fetch_geo_parallel.py	GEO 并发下载（并发 4）	be27143aeaf793aedfa56fed997c3284	4049
-01_fetch	fetch_gse65904.py	GSE65904 下载	bea2a5cade090b3dafce52c6c692b272	3452
-01_fetch	fetch_gtex_loci.py	GTEx 组织 cis 区域取数	13268a1cd67980979a50877f0bb0a39b	2817
+01_fetch	fetch_gse65904.py	GSE65904 下载	9b2be6caa72480832196468082c608c7	3364
+01_fetch	fetch_gtex_loci.py	GTEx 组织 cis 区域取数	676435dc248f8e995cce3725f7833d17	2745
 01_fetch	fetch_icb_cohorts_via_cbioportal.py	四个 ICB 队列表达与应答	03b400ff0a3cf11df7fe2f55f4517222	4185
 01_fetch	fetch_tcga_expression_via_cbioportal.py	TCGA-SKCM mRNA（cBioPortal API）	6bd28e0088c227c37749fcd88cee2b71	3786
 01_fetch	get_geo_platform.py	GEO 平台注释	f6dc23bc9da109b55a09dd9048e394c2	1752
 02_analysis	01_gsva_scores.R	全转录组 GSVA/ssGSEA 评分	ab61b9a8ae251c31c4676a96c280ae5f	4569
 02_analysis	02_deconvolution_tcga.R	quanTIseq + MCP-counter 去卷积	9b060663d765ea088deddba02458638f	12633
-02_analysis	03_icb_response_analysis.R	ICB 应答分层（预登记 48 条）	34715638b553188ab287b153a47ccebb	12976
+02_analysis	03_icb_response_analysis.R	ICB 应答分层（预登记 48 条）	e737699807f27ca68781ff7866baef3b	12759
 02_analysis	04_icb_cohort_expansion.R	队列扩面与合并估计	cc7419ebb50125fc6a1e570095a3c294	14580
 02_analysis	04b_pool_response_full_transcriptome.py	Full-transcriptome re-pooling of the four ICB response cohorts (DerSimonian–Laird random effects); source of the S3c_pooled block of Table S3 and of Figure 3b	89b7d54645e8496295c924b5294cd977	5921
 02_analysis	05_axis_coupling.R	轴—免疫群体耦合	04708b29d83112dbff239b531433e63c	5786
 02_analysis	06_random_gene_set_control.R	随机集阴性对照（N=1000）	f748fa2088f845f490e1fd52ce1b31a7	7658
 02_analysis	06b_random_set_sensitivity.R	方差匹配敏感性	ea5fbea6015f4b6ca6622f539dff8164	4130
-02_analysis	07_smr_heidi_coloc.py	cis-SMR / HEIDI / coloc	b988a80a10bf9612f0e72177f4eecd1e	16494
+02_analysis	07_smr_heidi_coloc.py	cis-SMR / HEIDI / coloc	a9f677800d72dd0e281adfa20b060a2b	16143
 02_analysis	07b_bgzf_reader.py	BGZF 逐块读（含 carry-over）	24f7c7a4e19e24202dbf8e76f8d79c69	3584
-02_analysis	08_scrna_localisation.py	GSE72056 单细胞 UCell 定位	6e9b98461aa17b63f3105e1c9ec162fd	12343
-02_analysis	09_external_validation.R	GSE65904 预后验证	9e625fdeb4848d2f835e8fec3da59e1a	12556
-02_analysis	09b_gse59455_integrity.R	GSE59455 芯片—样本完整性	38ceb30b2e3960e6b25c964bc1409126	12620
-02_analysis	10_zscore_direction_screen.py	跨队列方向一致性筛查	117c9dcf2e02c9ffcec38bc6b494ee3d	13438
+02_analysis	08_scrna_localisation.py	GSE72056 单细胞 UCell 定位	7cbf763072278d1dc6b47e831e6583b1	12072
+02_analysis	09_external_validation.R	GSE65904 预后验证	f05c9d3bfc56b32d8ef4af026369af46	12349
+02_analysis	09b_gse59455_integrity.R	GSE59455 芯片—样本完整性	0ee628beea42123ec97fc2b3d930a33e	12399
+02_analysis	10_zscore_direction_screen.py	跨队列方向一致性筛查	7cdd38a0d761b00fcdbba6f1d876e3e3	13129
 02_analysis	11_lasso_cox.R	LASSO-Cox（探索性，已裁撤）	3c35fba374b9ecf0e4baf21b35490f7f	5132
 02_analysis	12_full_transcriptome_recount.py	全转录组重算（宇宙纪律）	de3a1958976ab77a693d513eaad7a030	2730
 02_analysis	12b_full_transcriptome_validation.py	全转录组宇宙再验证（21 个基因集）	b2c9b4f681e5ff22330dff18aa96343f	4394
-02_analysis	13_purity_deconfound.py	P0 纯度去混杂（主）	206d0ff44f14afc0b1a4eb7dc0f40f2c	8356
+02_analysis	13_purity_deconfound.py	P0 纯度去混杂（主）	fbc7d9480b8abc664dbeb6cf9117263f	8203
 02_analysis	13b_malignant_axis_adjustment.py	恶性细胞含量校正	04f0b8123a1e692571f743ad08d0f3b8	5046
 02_analysis	13c_covariate_ladder.py	单协变量梯度	1db3dd2b8d41883237c9c9aefc1796f3	7788
 02_analysis	13d_fibroblast_mediation.py	成纤维含量中介	3cea395d6c33053b92ba058439e4e1b7	4681
-02_analysis	13e_ladder_n472.py	n=472 复算：单协变量梯度	30b7a700919f5b75bdb1b8d45084fe5b	7931
-02_analysis	13f_ladder_n470.py	n=470 复现（与 13e 逐格对账）	d497377c879f8d22418d541da6fae805	7915
-02_analysis	13g_purity_n472.py	n=472 复算：P0 主分析	d9378648dfde9739cf9861e6e7fe904d	8374
-02_analysis	13h_malignant_n472.py	n=472 复算：恶性含量校正	8f779aa0d12a348054d5c98f2449805a	5121
-02_analysis	13i_fibro_n472.py	n=472 复算：成纤维含量校正	7632f7bfe13a69e6751b2b05c732bc23	4754
+02_analysis	13e_ladder_n472.py	n=472 复算：单协变量梯度	9918ab1f8745ee3f6be38370522b40e9	7784
+02_analysis	13f_ladder_n470.py	n=470 复现（与 13e 逐格对账）	5966e2a82ece6bbf8d1485230fbeb3cc	7768
+02_analysis	13g_purity_n472.py	n=472 复算：P0 主分析	76916068f832ffa16c659953ceb9809d	8221
+02_analysis	13h_malignant_n472.py	n=472 复算：恶性含量校正	66af141a0d6047e1a109edab7ab1e1d0	5022
+02_analysis	13i_fibro_n472.py	n=472 复算：成纤维含量校正	e73a44121cbbbda8345ab848bc5965f4	4659
 02_analysis	14_cellline_validation.py	CCLE 细胞系验证（主）	9b5b4cf758cc4abe7403266a3dbc7f5d	7951
 02_analysis	14b_cellline_correlation.py	细胞自主子集相关对比	9c9daf759eb431b33d2a931236cf745d	2990
 02_analysis	15_crossplatform_rank_calibration.py	跨平台秩校准（Figure S1 图注三条口径）	57f938b7e6869c893993891ddb9d30b5	6067
-02_analysis	16_lineage_audit_panel.py	细胞系谱系审计 + 核心—内在 2×2	93aaba92b62e0faacfe67ff0c0273eab	6123
+02_analysis	16_lineage_audit_panel.py	细胞系谱系审计 + 核心—内在 2×2	0f7b6da193a667c0cda0c5e77850ae49	5997
 02_analysis	16b_subset_tier_audit.py	细胞自主子集分档（50／57 分母对照）	c66666afd7f3ecb741eec76ec3235b08	3332
 02_analysis	16c_define_subset.py	生成 171 基因细胞自主子集定义文件	6fd5643896debc0e5af816b78937ba30	1227
 02_analysis	17_gse115978_localisation.py	GSE115978 单细胞定位（全转录组 UCell 秩）	ab1fb17132029026a2dbbc920681432e	6301
-02_analysis/data	P2T6bR_response_FULL.csv	结果表：P2-T6bR 应答分析导出	086c6ba3644f5f4b51d2f78e45c7e058	4495
-03_figures	fig1_fig2_design_and_programme.py	图 1、图 2（ratio-screen 标签）	e2d8317ff7c3d70551dd8e72de60e429	12807
-03_figures	fig3_decomposition.py	图 3（2026-10-23 重建）	d17ca9d74e35c3bc924cdd0db3496bab	16034
-03_figures	fig4_group.py	图 4 六面板组版（a–e + f：Δρ 及患者级区间）	f3c44b4b4e5eec28860a9226e6dd94dd	17755
-03_figures	fig4f_delta_rho.py	图 4 面板 f 单页版（Δρ 森林图）	7c9baac9a5bcba29ba2c3cfb513a4bde	3431
-03_figures	fig5_fig6_fig7_singlecell_causal_exploratory.py	图 5、图 6、图 7	28b36b5266b9d6c4a82dffdc1fcf6a3e	18382
+02_analysis/data	P2T6bR_response_FULL.csv	结果表：P2-T6bR 应答分析导出	5f82f329bb650c22ae7d251ba3166ace	4446
+03_figures	fig1_fig2_design_and_programme.py	图 1、图 2（ratio-screen 标签）	13359a74d764bb4cbd0859b238e32c5b	12568
+03_figures	fig3_decomposition.py	图 3（2026-10-23 重建）	6946499c0cf01a5e1c1471c101d598b1	15730
+03_figures	fig4_group.py	图 4 六面板组版（a–e + f：Δρ 及患者级区间）	4c03b9c6ede702e27d6c99a4fb583ca9	17400
+03_figures	fig4f_delta_rho.py	图 4 面板 f 单页版（Δρ 森林图）	f77f73fb52816e498251f5cb0bf39092	3355
+03_figures	fig5_fig6_fig7_singlecell_causal_exploratory.py	图 5、图 6、图 7	83267a52cbf647485f34d96270363863	18028
 03_figures	figS1_cellline_audited.py	Figure S1（六面板）	8fc0e52217ff502ef7c41707aaaa1791	11183
-03_figures	figS2_two_cohort_scRNA.py	Figure S2（四面板，肿瘤 ID 口径与 q 值）	677c92876881a6c6e53978d4bca1a5bd	7781
+03_figures	figS2_two_cohort_scRNA.py	Figure S2（四面板，肿瘤 ID 口径与 q 值）	6f053c5021d7656cc5bfd5f6758410cd	7627
 03_figures	figS3_pre_registration_timeline.py	Figure S3 SAP 时间线（按台账重绘）	06fac36f054280205e2354210ae0ca5f	3459
-04_tables	table1_cohorts.py	表 1	b91a389900238819b612c227f7dc5129	5893
-04_tables	table2_causal_matrix.py	表 2	ee9dced1b7635164b716de62c204d394	7755
+04_tables	table1_cohorts.py	表 1	39e244d1857829f117bbbc0fd3972620	5792
+04_tables	table2_causal_matrix.py	表 2	ab9d8bfe9dab8220e2d46380e10929e7	7607
 04_tables	tableS1_tiers_and_S2_patch.py	Table S1 分档列 + Table S2 的 S2f 更正	059e06beb81f9ca7b8d37d6973263249	2195
 04_tables	tableS2_sensitivity.py	Table S2（S2a–S2g 分块）	1db78a7d50948418b1df35e50a70425b	5314
 04_tables	tableS5_gene_detection.py	Table S5（308 基因逐基因检出）	7b447f016231036adca0a294795744f0	3972
 05_assemble	assemble_docx.py	完整稿拼装	a4dde0b1cb6ff14e4b97b55b8e4c2abe	12195
 05_assemble	docx_wordcheck.py	docx↔md 词数对账	31fafa937d27ca111759695a39619df8	2210
-05_assemble	scaffold_manuscript.py	稿架与 ASCII 别名	17e7e6b8be14c302ca658c00bca6c0e0	18929
+05_assemble	scaffold_manuscript.py	稿架与 ASCII 别名	31e4a8a427c54addabf5217d6f0ac9e2	18566
 05_assemble	verify_sources.py	数字—源表核验	f29db8f555988ca9afa7e0b8b7ed6d56	6000
-05_assemble	wordcount.py	词数（wc -w 口径）	f214a7cac8290e1376934620a9568766	4729
+05_assemble	wordcount.py	词数（wc -w 口径）	13784e5c30b63c98f19056703f1cfe0e	4590
 06_validation	20261201_revision_checks.py	TCGA 同样本 Δρ、标记重叠、偏相关与单细胞审计	7bd84dd561d683b2c8b535f65efb156a	13816
-06_validation/data	locked_cohort_replication_v3.tsv	结果表：外部队列（样本级）	4f7449554afb7a3311eb1904f9235ad2	813
-06_validation/data	locked_cohort_replication_v3_lesion.tsv	结果表：外部队列（病灶级）	9bce9a9f9097dde1bb1d4d4004a9240a	604
-06_validation/data	pathology_pairing_inventory_v1.tsv	结果表：切片/RNA 配对计数	273889812db38ee674b7a1642e43077c	243
-06_validation/data	R1_delta_rho_bootstrap.tsv	结果表：四种规格的 Δρ 与患者级 bootstrap 区间	c9c8f84c05698be64bae5ec70d445a7b	766
-06_validation	locked_cohort_replication_v3.py	外部队列锁定复核（GSVA ssGSEA、病灶级 bootstrap）	bcc77dc8e90df9b1a58f8e713bdef441	6779
+06_validation/data	locked_cohort_replication_v3.tsv	结果表：外部队列（样本级）	3622a5816eb2e455d6d37fac83dd3f30	808
+06_validation/data	locked_cohort_replication_v3_lesion.tsv	结果表：外部队列（病灶级）	c14b438db3d8ab59e2556a7c575ac2a7	599
+06_validation/data	pathology_pairing_inventory_v1.tsv	结果表：切片/RNA 配对计数	6f965eed857a93c8c0ef6d61e977c7df	232
+06_validation/data	R1_delta_rho_bootstrap.tsv	结果表：四种规格的 Δρ 与患者级 bootstrap 区间	0912fcd50273b782436c1029c60f821e	761
+06_validation	locked_cohort_replication_v3.py	外部队列锁定复核（GSVA ssGSEA、病灶级 bootstrap）	1e78422de4e08d799121749e1ca514b1	6624
 06_validation	pathology_pairing_inventory.py	GDC 切片/RNA 配对元数据清单（不下载图像）	5edc49e408b060c9390f8b173f718527	4846
 06_validation	ssgsea_cohorts.R	R/GSVA ssGSEA 批处理（与主分析同一函数）	71cfa3600b3db13269b1d2173b4295b2	1008
-99_superseded	fig5_cellline_panel_withdrawn.py	已撤：细胞系候选面板（未入稿）	329888641719e7ce17c2424cce691a0b	6472
+99_superseded	fig5_cellline_panel_withdrawn.py	已撤：细胞系候选面板（未入稿）	7563edbac5ff1241cbe8a20927c643d0	6329
 99_superseded	gse115978_subset_universe.py	已作废：子集宇宙实现（见 README）	6866f766bd5e82e5bdd6a97fb46591ab	6026
-.	DATA_SOURCES.md	数据来源与各队列角色	9b5721c40095df79f099a3f587977e4b	5627
+.	DATA_SOURCES.md	数据来源与各队列角色	b17bb20942e74517c55ee0764453034f	5553
 .	environment.txt	运行环境版本	323ce89321f620341cb8e061dd032668	479
 .	LICENSE	许可协议	1b14c44fe8a08c6682b2c168d7339008	1068
-.	README.md	仓库说明与版本记要	2669b99725f7e7107c0f5d5985d05899	7996
+.	README.md	仓库说明与版本记要	5009ff2ef83d7cae407551772e019ba0	8047
 .	requirements.txt	Python 依赖	aee3e57ed52e00e02bf8514d25566e0d	95

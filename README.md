@@ -108,7 +108,9 @@ not carried into the manuscript.
 * Each script begins with a path block. Replace the two roots
   (`ROOT`, and where present `DATA` / `OUT`) with your local checkout before running.
 * Scripts are ordered rather than idempotent: later scripts read tables written by earlier
-  ones. `MANIFEST.tsv` gives the intended order.
+  ones. `MANIFEST.tsv` gives the intended order. Its MD5 and byte counts refer to the
+  Git-normalized file content stored in the release archive, so checksums are not affected
+  by Windows-versus-Unix line-ending conversion on checkout.
 
 ## Data
 
