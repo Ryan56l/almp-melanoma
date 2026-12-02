@@ -21,6 +21,21 @@ ORD = ["Mal", "Macrophage", "CAF", "Endo.", "T.CD8", "T.CD4", "T.cell", "B.cell"
 sc = sc[sc.cell_type.isin(ORD)]
 CTS = ["T.CD8", "T.CD4", "B.cell", "NK", "Macrophage", "CAF", "Endo."]
 
+# 修订 2026-12-01：q 值一律从配对检验表读取，不在作图时用原始 p 冒充 q。
+# 该表的 q 是在 axis × cohort 内对可检验对照做 BH 校正的结果；n<5 的对照 p/q 为空。
+PW = pd.read_csv(os.path.join(D, "P5T3_paired_wilcoxon.tsv"), sep="\t")
+PW["ct"] = PW["contrast"].str.replace("Mal vs ", "", regex=False)
+QLOOK = {(r.cohort, r.axis, r.ct): getattr(r, "q", np.nan) for r in PW.itertuples()}
+
+
+def qlab(coh, axis, ct, p, n):
+    """报告 BH-q；表内无 q（n<5）时显式写未检验。"""
+    q = QLOOK.get((coh, axis, ct), np.nan)
+    if not np.isfinite(q):
+        return f"not tested (n={int(n)})"
+    s = "q<0.001" if q < 1e-3 else ("q<0.01" if q < 1e-2 else f"q={q:.3f}")
+    return f"{s} (n={int(n)})"
+
 IN = 1 / 25.4
 W, H = 180, 150
 fig = plt.figure(figsize=(W * IN, H * IN))
@@ -65,8 +80,11 @@ axa.legend(frameon=False, fontsize=4.4, loc="upper center", ncol=3, handletextpa
            borderpad=0.1, columnspacing=0.8, bbox_to_anchor=(0.5, 1.16))
 thin(axa)
 axa.text(1.5, 0.4735, "non-lymphoid", fontsize=4.4, color=C["grey"], style="italic", ha="center", va="bottom")
-block("a", "Cell-type medians in GSE115978 (7,186 cells, 32 patients)", 3, 12,
-      ["each score is a per-cell mean of full-transcriptome percentile rank"])
+# 修订 2026-12-01：原文写 "32 patients"；注释文件给出 32 个肿瘤 ID（Tirosh 16 + New 17，重叠 1），
+# 原研究按患者计为 31 例、33 个肿瘤。无样本—病灶—患者映射时，只称肿瘤 ID。
+block("a", "Cell-type medians in GSE115978 (7,186 cells, 32 tumour IDs)", 3, 12,
+      ["each score is a per-cell mean of full-transcriptome percentile rank",
+       "31 patients in the source study; tumour ID \u2260 patient without its mapping table"])
 
 # ---------- 配对差
 rows = []
@@ -94,9 +112,9 @@ for k, (letter, coh, axis, col, title) in enumerate(pairs):
     yy = np.arange(len(d))
     ax.barh(yy, d.med, color=[col if m > 0 else C["grey"] for m in d.med], height=0.64, lw=0)
     lim = max(abs(d.med.min()), abs(d.med.max())) * 1.75
-    for i, (m, p, n) in enumerate(zip(d.med, d.p, d.n)):
-        s = "q<0.001" if p < 1e-3 else f"p={p:.3f}"
-        ax.text(m + (0.001 if m > 0 else -0.001), i, f"{s} (n={int(n)})", fontsize=3.6,
+    for i, (m, p, n, ct) in enumerate(zip(d.med, d.p, d.n, d.index)):
+        s = qlab(coh, axis, ct, p, n)
+        ax.text(m + (0.001 if m > 0 else -0.001), i, s, fontsize=3.6,
                 va="center", ha="left" if m > 0 else "right")
     ax.axvline(0, color="black", lw=0.5)
     ax.set_yticks(yy)
@@ -109,21 +127,26 @@ for k, (letter, coh, axis, col, title) in enumerate(pairs):
     block(letter, title, 108, 20 + k * 56,
           ["within-patient medians; Wilcoxon signed-rank"])
 
-# ---------- d 两队列方向不一致
+# ---------- d 嵌套子集，不是两次独立复现
+# 修订 2026-12-01：原稿写作 "Two cohorts, two directions"，但 New 与 ALL 的中位差同为负号，
+# 且 New 是 ALL 的子集（Tirosh 队列与 GSE72056 部分肿瘤重叠，两队列另有 1 例患者重叠）。
+# 此处改为如实标注：同一数据集内的嵌套子集，方向一致，强度不同。
 txt(108, 125, "d", fontsize=8.4, fontweight="bold", color="black")
-txt(113, 125, "Two cohorts, two directions",
+txt(113, 125, "Nested subsets, not a replication",
     fontsize=6.4, fontweight="bold", color="black")
 nm = DD[(DD.cohort == "New") & (DD.axis == "intrinsic")].set_index("ct")
 am = DD[(DD.cohort == "ALL") & (DD.axis == "intrinsic")].set_index("ct")
 m1 = nm.loc["Macrophage"]
-txt(111, 129.6, f"malignant \u2212 macrophage: {m1.med:+.4f} (2018, n={int(m1.n)}, p={m1.p:.3f}) "
+txt(111, 129.6, f"malignant \u2212 macrophage: {m1.med:+.4f} (non-overlap subset, n={int(m1.n)}) "
     f"vs {am.loc['Macrophage','med']:+.4f}", fontsize=4.8, color=C["ink"], style="italic")
-txt(111, 132.6, f"(all {int(am.loc['Macrophage','n'])} patients, "
-    f"p={am.loc['Macrophage','p']:.2f}): the sign is not stable between cohorts",
+txt(111, 132.6, f"(all {int(am.loc['Macrophage','n'])} tumour IDs): same sign, different magnitude;",
     fontsize=4.8, color=C["ink"], style="italic")
-txt(111, 135.6, "attribution rests on the lymphoid contrast and the cell-line data,",
+txt(111, 135.6, "the subset is contained in the whole, so this is not independent replication.",
     fontsize=4.8, color=C["ink"], style="italic")
-txt(111, 138.6, "not on a comparison with macrophages", fontsize=4.8, color=C["ink"], style="italic")
+txt(111, 138.6, "Malignant-cell attribution rests on the lymphoid contrast and cell-line data,",
+    fontsize=4.8, color=C["ink"], style="italic")
+txt(111, 141.6, "not on a comparison with macrophages.", fontsize=4.8, color=C["ink"],
+    style="italic")
 
 for ext in ["pdf", "png"]:
     fig.savefig(os.path.join(FIG, f"figS2_two_cohort_scRNA.{ext}"), dpi=300)

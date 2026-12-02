@@ -3,9 +3,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23621571.svg)](https://doi.org/10.5281/zenodo.23621571)
 
-Archival analysis code for the manuscript *"A decomposable adipokine–lipid programme in
-cutaneous melanoma: a stromal adipokine core and a stroma-independent tumour-intrinsic
-axis"*.
+Archival analysis code for the manuscript *"Stromal associations and melanoma-cell expression
+of an adipokine-linked lipid programme: a cross-cohort transcriptomic analysis"*.
 
 This repository contains **the scripts that produced every number, figure and table** in the
 manuscript. It is a **transparency archive, not a turnkey pipeline**: scripts are kept in the
@@ -22,11 +21,21 @@ the data at hand. The programme is then decomposed into a 22-gene adipokine core
 lipid-pathway segment and a 39-gene executor segment, and along a second axis into
 **16 tissue-compositional** and **292 tumour-intrinsic** members.
 
-The paper reports (i) that the core behaves as a stromal readout rather than a tumour-cell
-signal, (ii) that the intrinsic axis is the only component attributable to malignant cells,
-and (iii) a pre-registered causal audit (two-sample MR, cis-SMR with HEIDI, colocalisation)
-that is **negative** across all layers. Four claims were withdrawn during the analysis and the
-withdrawals are reported in the manuscript.
+The paper reports (i) that the 22-gene core follows estimated tissue composition rather than a
+uniform tumour-cell signal, and that this core exceeds the full 308-gene programme in its
+association with a transcriptome-derived fibroblast score (TCGA-SKCM Δρ = 0.45, four scoring
+specifications; a 57-lesion stage IV array cohort Δρ = 0.26 under GSVA ssGSEA), (ii) that melanoma-cell expression is supported for a subset of the
+292-gene remainder, and (iii) a dated causal audit (two-sample MR, top cis-eQTL ratio screen,
+restricted-variant colocalisation) that is **negative** across all layers. Four claims were
+withdrawn during the analysis and the withdrawals are reported in the manuscript.
+
+> **Scope note (revised 2026-12-01).** Composition estimates are derived from the same
+> expression matrix as the scores; an association with them is not independent measurement of
+> cellular origin, and the 292-gene set is a *candidate* remainder defined by an adipose-excess
+> rule, not a validated malignant-cell programme. `02_analysis/17` uses the GSE115978 tumour ID
+> (`samples`) as the pairing unit; 16 Tirosh tumours overlap GSE72056 and one tumour ID appears in
+> both source cohorts, so the non-overlapping subset — not the full dataset — is the only unit that
+> can serve as an independent check.
 
 ## Repository layout
 
@@ -56,7 +65,7 @@ withdrawals are reported in the manuscript.
 02_analysis/13e–i    →  the same ladder re-run on all 472 tumours (sensitivity archive)
 02_analysis/14–16b   →  melanoma cell-line validation, lineage audit, detection tiers
 02_analysis/15       →  cross-platform rank calibration
-02_analysis/17       →  single-cell localisation in GSE115978 (replication cohort)
+02_analysis/17       →  single-cell localisation in GSE115978 (non-overlapping subset; see scope note)
 03–05                →  figures, tables, assembly
 ```
 
@@ -114,3 +123,16 @@ Code: MIT (`LICENSE`). Data remain under the terms of their original repositorie
 ## Contact
 
 Liu Chenrui — Kunming University of Science and Technology — chenruiliu@stu.kust.edu.cn
+
+## Revision of 2026-12-02 (v1.2.0)
+
+- Added `06_validation/`: external-cohort reanalysis, TCGA same-sample Δρ, single-cell audit and the
+  GDC slide/RNA metadata inventory, with the result tables they produce.
+- Fixed two implementation defects carried by the earlier external-cohort script: per-symbol probe
+  collapse now keeps the highest-mean probe (it previously kept the first), and ssGSEA now calls
+  GSVA `ssgseaParam(normalize = TRUE)` (it was a hand-written implementation).
+- `03_figures/fig4_group.py`: panel f added (Δρ with patient-bootstrap intervals); panel e now marks
+  Benjamini–Hochberg q across the six collections rather than raw p.
+- `03_figures/figS3_pre_registration_timeline.py` added, because the previous timeline figure had no
+  archived generator.
+- Data-source table extended with GSE22153/GSE22154 and the note that they are one publication family.

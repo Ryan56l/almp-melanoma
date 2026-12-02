@@ -72,3 +72,28 @@ retrieval expired on 2026-10-25.
 
 OpenGWAS API tokens used for instrument retrieval expired on 2026-10-25; the retrieved
 instrument tables are archived with the project and are reproduced from the accessions above.
+
+## External validation cohorts (added 2026-12-02)
+
+| Cohort | Accession | Platform | n | Role |
+|---|---|---|---|---|
+| Jönsson 2010 test set | GSE22153 | GPL6102 (Illumina Human-6 v2.0) | 57 samples | External check of the core–total contrast |
+| Jönsson 2010 validation set | GSE22154 | GPL6947 (Illumina HumanHT-12 V3) | 22 arrays / 20 lesions | Same, smaller cohort |
+
+Both are subseries of GSE22155 (PMID 20460471, doi:10.1158/1078-0432.CCR-09-2509) and are therefore
+one publication family, not two independent studies. Technical replicates MM76 and MM23 were averaged.
+These cohorts were not used to select genes, thresholds or covariates.
+
+## Analysis code added with the 2026-12 revision
+
+- `06_validation/locked_cohort_replication_v3.py` — probe collapse (highest-mean probe per symbol),
+  log2 transform, GSVA-based ssGSEA via `ssgsea_cohorts.R`, MCP-counter-style fibroblast proxy,
+  lesion-level bootstrap.
+- `06_validation/ssgsea_cohorts.R` — `gsva(ssgseaParam(..., normalize = TRUE))`, the same call used
+  for the TCGA-SKCM scores.
+- `06_validation/20261201_revision_checks.py` — TCGA same-sample Δρ with patient-level cluster
+  bootstrap, marker-overlap audit, covariate-rank sensitivity, single-cell patient audit.
+- `06_validation/pathology_pairing_inventory.py` — GDC metadata inventory of slide/RNA pairing
+  (counts sample-barcode prefixes; it does not download or quantify images).
+
+Result tables written by these scripts are in `06_validation/data/`.

@@ -10,7 +10,8 @@ from matplotlib.lines import Line2D
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = r"C:/Users/刘宸瑞/WorkBuddy/2026-10-07-22-15-36"
-OUT = r"C:/Users/刘宸瑞/Desktop/脂肪因子生信/manuscript/output/figures"
+import os as _os
+OUT = _os.environ.get("FIG_OUT") or r"C:/Users/刘宸瑞/Desktop/脂肪因子生信/manuscript/output/figures"
 os.makedirs(OUT, exist_ok=True)
 
 plt.rcParams.update({
@@ -66,7 +67,7 @@ box(1, 23, 30.5, 23, "Aim 1  —  decomposition",
     ["adipokine core = stromal readout", "4/4 cohorts, ρ +0.51 to +0.69",
      "intrinsic axis: stroma-independent", "orthogonal to TMB (36 tests)"], "#EFF6F1", "#2E6B3E")
 box(34.7, 23, 30.5, 23, "Aim 2  —  causal audit",
-    ["MR: leptin / adiponectin / resistin", "cis-SMR + HEIDI, 32 combinations",
+    ["MR: leptin / adiponectin / resistin", "top cis-eQTL ratio screen, 32 combinations",
      "mediation via leukocyte traits", "no supporting genetic evidence"], "#FAF0EE", C_ORANGE)
 box(68.4, 23, 30.5, 23, "Aim 3/4  —  exploratory",
     ["ICB response: 48 tests, q > 0.05", "survival: one external cohort",
@@ -87,7 +88,7 @@ ax.text(2.6, 18.5, "Pre-registration envelope  —  ten dated clauses, four rais
         fontsize=6.4, fontweight="bold", color="#7A5A1E", va="top")
 ax.text(2.6, 15.3,
         "multiplicative random-effects IVW fixed as the primary analysis before any MR was run  ·  ICB downgrade criteria registered before cohort expansion\n"
-        "SMR + HEIDI made decisive in place of colocalisation (v1.6, correction)  ·  outcome hierarchy sealed and the unavailable meta-analysis disclosed (v1.8)\n"
+        "ratio screen made decisive in place of colocalisation (v1.6, correction)  ·  outcome hierarchy sealed and the unavailable meta-analysis disclosed (v1.8)\n"
         "seeded random gene-set null (v1.9)  ·  effect-scale correction with MDE obligation (v1.10)  ·  gene-universe consistency rule (v1.11)",
         fontsize=5.2, color="#3A3A3A", va="top", linespacing=1.55)
 for x in (14, 50, 84):
@@ -105,7 +106,7 @@ CLAUSES = [
     ("v1.4", "MR specification", "Raising"),
     ("v1.5", "ICB downgrade gate", "Raising"),
     ("v1.5.1", "single external cohort", "Raising"),
-    ("v1.6", "SMR+HEIDI decisive", "Correction"),
+    ("v1.6", "ratio screen decisive", "Correction"),
     ("v1.7", "CDS2 demoted", "Lowering"),
     ("v1.8", "outcome hierarchy", "Sealing"),
     ("v1.9", "random null, seeded", "Raising"),

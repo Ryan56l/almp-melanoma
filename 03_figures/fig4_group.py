@@ -19,7 +19,7 @@ from matplotlib.lines import Line2D
 
 ROOT = r"C:/Users/刘宸瑞/WorkBuddy/2026-10-07-22-15-36"
 R50 = r"C:/Rtmp/p2t12/results50"
-SRC = r"C:/Users/刘宸瑞/Desktop/脂肪因子生信/manuscript/output/P2-T20_纯度去混杂v1"
+SRC = r"C:/Users/刘宸瑞/Desktop/脂肪因子生信/manuscript/证据_分析与核查/P2-T20_纯度去混杂v1"
 FIG = r"C:/Users/刘宸瑞/Desktop/脂肪因子生信/manuscript/output/figures"
 os.makedirs(FIG, exist_ok=True)
 
@@ -48,17 +48,19 @@ SHORT = {"SEG1_ADIPOKINE_CORE": "SEG1 adipokine core (22)",
 BSHORT = ["SEG1 core (22)", "SEG2 lipid (262)", "SEG3 exec (39)",
           "Composition (16)", "Intrinsic (292)", "ALL_308"]
 
-W, H = 180.0, 252.0
+# 修订 2026-12-02：底部预留 48 mm 放面板 f（Δρ 森林图），a–e 经 Y_SHIFT 整体上移。
+Y_SHIFT = 48.0
+W, H = 180.0, 300.0
 fig = plt.figure(figsize=(W * MM, H * MM))
 
 
 def rect(x, y, w, h):
-    return [x / W, y / H, w / W, h / H]
+    return [x / W, (y + Y_SHIFT) / H, w / W, h / H]
 
 
 def txt(x, y, s, **kw):
     kw.setdefault("va", "bottom")
-    fig.text(x / W, y / H, s, **kw)
+    fig.text(x / W, (y + Y_SHIFT) / H, s, **kw)
 
 
 def head(letter, title, top, x, subs=()):
@@ -237,15 +239,30 @@ head("d", "Composition adjustment", D_TOP, 12.0,
      ["TCGA-SKCM, n = 470; ssGSEA, MCP-counter without quantile normalisation. Single covariates only:",
       "stromal and immune content correlate at r = 0.81, so no joint model is reported."])
 
+def bh_q(ps):
+    """六个集合与同一代理的相关性构成一个检验族：BH 校正后再标星，与图注的 q 一致。"""
+    m = len(ps)
+    order = sorted(range(m), key=lambda i: ps[i])
+    q = [0.0] * m
+    prev = 1.0
+    for rank in range(m, 0, -1):
+        i = order[rank - 1]
+        val = min(prev, ps[i] * m / rank)
+        q[i] = val
+        prev = val
+    return q
+
+
+def star(q):
+    return "***" if q < 1e-3 else ("**" if q < 1e-2 else ("*" if q < 0.05 else "n.s."))
+
 # ================================================================ e
 fib = F[(F.algorithm == "ssGSEA") & (F.mcp == "noQN") & (F.target == "Fibroblasts")]
 fib = fib.set_index("almp").loc[SETS].reset_index()
+fib["q"] = bh_q(list(fib.p.astype(float)))
 seg1 = D[(D.algorithm == "ssGSEA") & (D.mcp == "noQN") &
          (D.target == "Fibroblasts")].iloc[0]
 
-
-def star(p):
-    return "***" if p < 1e-3 else ("**" if p < 1e-2 else ("*" if p < 0.05 else "n.s."))
 
 
 E_TOP, E_H = 56, 30
@@ -264,7 +281,7 @@ axe1.set_ylim(-0.18, 0.62)
 for sp in ("top", "right"):
     axe1.spines[sp].set_visible(False)
 for xi, r in zip(xe, fib.itertuples()):
-    axe1.annotate(star(r.p), xy=(xi, r.rho + (0.022 if r.rho >= 0 else -0.022)),
+    axe1.annotate(star(r.q), xy=(xi, r.rho + (0.022 if r.rho >= 0 else -0.022)),
                   ha="center", va="bottom" if r.rho >= 0 else "top", fontsize=4.6,
                   color="#333333")
 axe1.tick_params(axis="both", length=1.6, pad=1.2)
@@ -290,6 +307,47 @@ axe2.annotate("retention 82–93%", xy=(0.5, 0.97), xycoords="axes fraction",
 axe2.tick_params(axis="both", length=1.6, pad=1.2)
 head("e", "Axis decomposition", E_TOP, 12.0,
      ["Left: each score against fibroblast content. Right: SEG1 under each single covariate."])
+
+# ================================================================ f
+# 面板 f：同一成纤维代理下 22 基因核心与 308 总分的 Δρ（患者级 bootstrap 区间）
+# 该带位于 Y_SHIFT 之下，用未偏移的 rect0 / txt0 定位。
+import os as _os0
+rect0 = lambda x, y, w, h: [x / W, y / H, w / W, h / H]
+txt0 = lambda x, y, s, **kw: fig.text(x / W, y / H, s, **{**{"va": "bottom"}, **kw})
+
+DDR = ("C:/Users/刘宸瑞/Desktop/脂肪因子生信/manuscript/证据_分析与核查/"
+       "修订_20261201_v1/data/R1_delta_rho_bootstrap.tsv")
+dd = pd.read_csv(DDR, sep="\t")
+dd["label"] = np.where(dd.mcp == "QN", dd.algorithm + " (QN)", dd.algorithm + " (no QN)")
+ORD = ["ssGSEA (no QN)", "ssGSEA (QN)", "GSVA (no QN)", "GSVA (QN)"]
+dd = dd.set_index("label").loc[ORD].reset_index()
+
+axf = fig.add_axes(rect0(38, 11, 66, 24))
+yy = np.arange(len(dd))[::-1]
+for yi, r in zip(yy, dd.itertuples()):
+    excl0 = (r.ci_low > 0) or (r.ci_high < 0)
+    col = C["red"] if r.algorithm == "ssGSEA" else C["grey"]
+    axf.plot([r.ci_low, r.ci_high], [yi, yi], color=col, lw=1.3,
+             solid_capstyle="butt", alpha=1.0 if excl0 else 0.55, zorder=2)
+    axf.plot([r.delta_rho], [yi], "o", ms=3.0, color=col, zorder=3,
+             mfc=col if excl0 else "white", mew=1.0)
+    axf.annotate(("%.2f" % r.delta_rho) + (" *" if excl0 else ""),
+                 xy=(r.ci_high + 0.014, yi), va="center", ha="left",
+                 fontsize=4.4, color=col)
+axf.axvline(0, color="#4d4d4d", lw=0.6, ls=(0, (2, 2)), zorder=1)
+axf.set_yticks(yy)
+axf.set_yticklabels(dd.label, fontsize=4.8)
+axf.set_xlim(-0.14, 0.74)
+axf.set_ylim(-0.75, len(dd) - 0.25)
+axf.set_xlabel(r"$\Delta\rho$ = $\rho$(core) $-$ $\rho$(ALL_308), both vs fibroblast content",
+               fontsize=5.0, labelpad=1.5)
+for sp in ("top", "right"):
+    axf.spines[sp].set_visible(False)
+axf.tick_params(axis="both", length=1.6, pad=1.2)
+txt0(12, 40.6, "f", fontsize=9.0, fontweight="bold")
+txt0(17.6, 40.6, "Core exceeds total under both algorithms", fontsize=7.0, fontweight="bold")
+txt0(12, 37.2, "n = 470 samples / 467 patients; patient-level bootstrap, 2000 resamples; "
+               "solid = CI excludes 0", fontsize=4.9, color=C["ink"], style="italic")
 
 fig.savefig(os.path.join(FIG, "fig4_group.pdf"))
 fig.savefig(os.path.join(FIG, "fig4_group.png"), dpi=300)

@@ -11,7 +11,7 @@ from matplotlib.colors import TwoSlopeNorm
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = r"C:/Users/刘宸瑞/WorkBuddy/2026-10-07-22-15-36"
-OUT = os.path.join(ROOT, "output", "figures")
+OUT = os.environ.get("FIG_OUT") or os.path.join(ROOT, "output", "figures")
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 6.4, "axes.linewidth": 0.7,
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6,
@@ -160,12 +160,12 @@ def cat(r):
     if r["gate1"].strip() == "未评":
         return "not evaluable"
     if r["gate2"].strip().startswith("过"):
-        return "SMR gate not met, HEIDI compatible"
-    return "HEIDI rejected or too few loci"
+        return "ratio gate not met, heterogeneity compatible"
+    return "heterogeneity rejected or too few loci"
 
 CAT = {"both gates passed": C_GREEN,
-       "SMR gate not met, HEIDI compatible": C_ORANGE,
-       "HEIDI rejected or too few loci": "#7A4A2E",
+       "ratio gate not met, heterogeneity compatible": C_ORANGE,
+       "heterogeneity rejected or too few loci": "#7A4A2E",
        "not evaluable": "#DDE0E5"}
 
 fig = plt.figure(figsize=(180 / 25.4, 82 / 25.4))
@@ -190,14 +190,14 @@ axb.set_xticks(range(len(tissues)))
 axb.set_xticklabels([t.replace("subcutaneous", "subcut.").replace("sun-exposed", "sun-exp.")
                      .replace(" ", "\n", 1) for t in tissues], fontsize=5.0)
 axb.set_yticks(range(len(genes))); axb.set_yticklabels(genes, fontsize=5.8)
-axb.set_title("32 tissue × locus combinations (cell = SMR p)", fontsize=6.6,
+axb.set_title("32 tissue × locus combinations (cell = ratio-screen p)", fontsize=6.6,
               fontweight="bold", pad=5)
 for sp in axb.spines.values():
     sp.set_visible(False)
 axb.tick_params(length=0)
 axb.legend([Rectangle((0, 0), 1, 1, fc=CAT[k], ec="white") for k in
-            ("SMR gate not met, HEIDI compatible", "HEIDI rejected or too few loci", "not evaluable")],
-           ["evaluable, HEIDI compatible (12)", "HEIDI rejected / < 3 loci (3)", "not evaluable (17)"],
+            ("ratio gate not met, heterogeneity compatible", "heterogeneity rejected or too few loci", "not evaluable")],
+           ["evaluable, heterogeneity compatible (12)", "heterogeneity rejected / < 3 loci (3)", "not evaluable (17)"],
            fontsize=5.0, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.235),
            ncol=1, handlelength=0.9, handleheight=0.9, borderpad=0.1, labelspacing=0.35)
 
@@ -219,7 +219,7 @@ if cds2:
     axc.annotate("CDS2", (x_, y_), xytext=(8, -11), textcoords="offset points",
                  fontsize=5.4, color=C_ORANGE, fontweight="bold",
                  arrowprops=dict(arrowstyle="-", color=C_ORANGE, linewidth=0.6))
-axc.set_xlabel("−log₁₀ SMR p", fontsize=6.2)
+axc.set_xlabel("−log₁₀ ratio-screen p", fontsize=6.2)
 axc.set_ylabel("PP.H4 (colocalisation)", fontsize=6.2)
 axc.set_title("Colocalisation adds no discrimination", fontsize=6.6, fontweight="bold", pad=5)
 axc.set_ylim(-0.04, 1.04); axc.set_xlim(-0.05, 1.65)
@@ -343,7 +343,7 @@ axd.set_xticks([0.6, 0.8, 1.0, 1.5, 2.0])
 axd.set_xticklabels(["0.6", "0.8", "1.0", "1.5", "2.0"], fontsize=5.2)
 axd.set_xlabel("HR (95% CI)", fontsize=5.9)
 axd.set_title("CDS2: demoted to an ordinary member", fontsize=6.6, fontweight="bold", pad=14)
-axd.text(0.5, 1.03, "SMR p = 0.033 · HEIDI 0.998 · PP.H4 0.816 · but q = 0.110",
+axd.text(0.5, 1.03, "ratio-screen p = 0.033 · heterogeneity 0.998 · PP.H4 0.816 · but q = 0.110",
          fontsize=4.6, color="#444444", transform=axd.transAxes, ha="center", va="bottom")
 for sp in ("top", "right"):
     axd.spines[sp].set_visible(False)
