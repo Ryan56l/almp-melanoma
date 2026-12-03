@@ -138,3 +138,15 @@ Liu Chenrui — Kunming University of Science and Technology — chenruiliu@stu.
 - `03_figures/figS3_pre_registration_timeline.py` added, because the previous timeline figure had no
   archived generator.
 - Data-source table extended with GSE22153/GSE22154 and the note that they are one publication family.
+
+## Reproduction materials (2026-12-04)
+
+- `07_reproduction/` carries the materials released with the Scientific Reports submission: the frozen
+  ALMP gene set with its build script and author-owned segment definition, the unmodified MCP-counter
+  marker table with a separate alias map, and the MR primary script with its 53-row harmonised input.
+- What is reproducible: all reported MR estimates are recomputable from the harmonised input, and the
+  gene set is rebuildable from the inputs listed in `07_reproduction/01_gene_set/INPUTS.md`.
+- What is not: the raw-GWAS-download-to-harmonised-table step was not scripted, and its liftover log was
+  not retained. Third-party raw responses (HPA, HGNC, KEGG) are not redistributed.
+- `MANIFEST.tsv` at the repository root lists every tracked file with MD5 and byte size, computed over the
+  stored bytes; `.gitattributes` pins `-text` so a checkout reproduces those bytes.

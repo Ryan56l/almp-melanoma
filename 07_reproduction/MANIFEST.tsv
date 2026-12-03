@@ -1,0 +1,26 @@
+path	sha256	bytes	group	note
+00_README.md	7fe95b1e6e615e17d7d3b949e56f58e34c972cf5ad72e1596db3042cba619ed6	2435	.	Package-level notice
+01_gene_set/ALMP_gene_axis_assignment_v1.csv	d025d51c7e7afbcf7d740d77491703cec1ff26435094e3eaf9aba4aa186b9cc8	44141	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/ALMP_gene_set_v1.gmt	c69e378c3201f4ab27e4066d00b9e7704ed599e2f8553bb2045cd8caad3db9ba	6028	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/ALMP_ID_mapping_v1.csv	29da943d5b8dcf01f2a045611dfc236abde4d1b113d7a51cbffaac9f9b3eae85	57211	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/build_gene_set.py	28d7da0104226aafdeff1c8c019bfbb231b9cb6e27cdb3bd95018e69cc968115	6994	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/inputs/seg13.json	8dbed1142e40f3fc17cb4f1367a949b54b13c9640c6a9780bd8950e474fb1d92	767	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/INPUTS.md	ac968759515545ca6feb0da1e9e1de0e6e972e58a711e4ab8d5cde40aa510057	3441	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/P2T4_geneset_meta.tsv	631979ebedc27e18dd46370cc0d03e8b8be1ff54e1023401d99f205206a7cedc	182	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/REBUILD_LOG_20261204.txt	28a619928b34decf572e6a8f0d2977143c71bbb911f97515b5d9466967a2d2c8	902	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/SEG13_BASIS.md	020baf6c2eb5f7e03c7158846927d0567c34c59ea4d89512187e8273560fd632	979	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+01_gene_set/verify_gene_set.py	cf36b90c96cd830f3fb6745c4f821a48e3d99095f8940104f29cd25039b81c00	1270	01_gene_set	Frozen gene set, tables, build script, author-owned seg13, input guide, verifier, rebuild log
+02_mcp_counter/MCPcounter_genes.txt	408f6c5d02c8f9bd2f1599c598367881853520934f8ce398a4886a8b296922bb	5342	02_mcp_counter	MCP-counter GPL-3 table (unmodified) + alias map + notice
+02_mcp_counter/MCPcounter_official.R	f672830d5e98685a28a59c9c50aca724f05ecb675cea75cb3c7d0e20c1254260	5830	02_mcp_counter	MCP-counter GPL-3 table (unmodified) + alias map + notice
+02_mcp_counter/symbol_alias_fix.tsv	b780921a8102d614ba28cd3151f3b488a2b9eb574506c8045bd8796cdf73919c	402	02_mcp_counter	MCP-counter GPL-3 table (unmodified) + alias map + notice
+02_mcp_counter/THIRD_PARTY_NOTICES.md	19124faa8d7a4be56f44c38de879a15756dac3ba1676a162a3e458ecf4ef0b93	1127	02_mcp_counter	MCP-counter GPL-3 table (unmodified) + alias map + notice
+03_mr/LICENSE_REVIEW.md	31b1265767fd81a67c8c614ab2ca7ad4dba93759c59dff0eb001fd8b41e847f0	2026	03_mr	MR script, harmonisation script, 53-row input, expected output, licence review
+03_mr/merge_mr4.py	1d72d6735b81565bbacaecf057a1453e7d4ec3c7edeea47e7c2766564d429094	4790	03_mr	MR script, harmonisation script, 53-row input, expected output, licence review
+03_mr/MR_input_core_hg38_v2.tsv	454d4cb277cd2bc106f99e29eda35334cbe7ec5c477089bb3f612b7e0a81679b	12446	03_mr	MR script, harmonisation script, 53-row input, expected output, licence review
+03_mr/mr_primary.py	0f71568d56bb9102ac134c2bb404e90eb8a858b173f167ab1520472f7f573125	8609	03_mr	MR script, harmonisation script, 53-row input, expected output, licence review
+03_mr/MR_primary_core_v4_expected.tsv	45202f3f96145184186e1403f3991dadabd55109345d76f49205d101cf4d2fcd	2182	03_mr	MR script, harmonisation script, 53-row input, expected output, licence review
+03_mr/RUN_INSTRUCTIONS.md	d4d9714f3ea9f29f35d52dbbaa7dbec738a9873e2a8e79a75f4adc2a3e954277	1900	03_mr	MR script, harmonisation script, 53-row input, expected output, licence review
+04_environment/ENV_NOTES.md	6c41dadecb682d7c6756504c55c713634e35f53f52cdcebde71456689a8fbba9	738	04_environment	Verification environment (not historical)
+04_environment/REVIEW_ENV_LOCK.txt	f40663cd07f97bb4a0d348c4a72cdb8ef438bba13aefd1f6b214c306daa9322e	859	04_environment	Verification environment (not historical)
+GAPS.md	4c38a2ec21994d1e7b2c43a3a7a208704b8575ae4fd475729dadc0123d02e1ef	1195	.	Package-level notice
+THIRD_PARTY_NOTICES.md	430b159d26334cc4d02f74ea7f4aaf817e494bd36a71dfc04cc9513eb318adb7	1196	.	Package-level notice

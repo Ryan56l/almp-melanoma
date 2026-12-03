@@ -1,5 +1,6 @@
 directory	file	description	md5	bytes
-.	.gitignore	版本控制忽略规则	a86fdb241eaf8460d35dae8051eeae70	377
+.	.gitattributes	Byte-stability: disable line-ending conversion	d3d04ac1b5897688b0d97abfd135aefa	8
+.	.gitignore	版本控制忽略规则	ed12894733a52333c6c2bfa40d3d3a7b	77
 01_fetch	extract_gtex_bgz.py	GTEx BGZF 分块提取	fd952502912c21d85334736c69497663	8303
 01_fetch	fetch_ccle_melanoma_lines.py	CCLE 黑色素瘤细胞系 308 基因表达	83db88da35cd0fdd8d9929b879645534	2792
 01_fetch	fetch_geo_parallel.py	GEO 并发下载（并发 4）	be27143aeaf793aedfa56fed997c3284	4049
@@ -42,7 +43,7 @@ directory	file	description	md5	bytes
 02_analysis	16c_define_subset.py	生成 171 基因细胞自主子集定义文件	6fd5643896debc0e5af816b78937ba30	1227
 02_analysis	17_gse115978_localisation.py	GSE115978 单细胞定位（全转录组 UCell 秩）	ab1fb17132029026a2dbbc920681432e	6301
 02_analysis/data	P2T6bR_response_FULL.csv	结果表：P2-T6bR 应答分析导出	086c6ba3644f5f4b51d2f78e45c7e058	4495
-03_figures	fig1_fig2_design_and_programme.py	图 1、图 2（ratio-screen 标签）	e2d8317ff7c3d70551dd8e72de60e429	12807
+03_figures	fig1_fig2_design_and_programme.py	图 1、图 2（ratio-screen 标签）	0004c5bbe0d11b09ef5b87e90950a504	13324
 03_figures	fig3_decomposition.py	图 3（2026-10-23 重建）	d17ca9d74e35c3bc924cdd0db3496bab	16034
 03_figures	fig4_group.py	图 4 六面板组版（a–e + f：Δρ 及患者级区间）	f3c44b4b4e5eec28860a9226e6dd94dd	17755
 03_figures	fig4f_delta_rho.py	图 4 面板 f 单页版（Δρ 森林图）	7c9baac9a5bcba29ba2c3cfb513a4bde	3431
@@ -61,20 +62,47 @@ directory	file	description	md5	bytes
 05_assemble	verify_sources.py	数字—源表核验	f29db8f555988ca9afa7e0b8b7ed6d56	6000
 05_assemble	wordcount.py	词数（wc -w 口径）	f214a7cac8290e1376934620a9568766	4729
 06_validation	20261201_revision_checks.py	TCGA 同样本 Δρ、标记重叠、偏相关与单细胞审计	7bd84dd561d683b2c8b535f65efb156a	13816
+06_validation/data	R1_delta_rho_bootstrap.tsv	结果表：四种规格的 Δρ 与患者级 bootstrap 区间	c9c8f84c05698be64bae5ec70d445a7b	766
 06_validation/data	locked_cohort_replication_v3.tsv	结果表：外部队列（样本级）	4f7449554afb7a3311eb1904f9235ad2	813
 06_validation/data	locked_cohort_replication_v3_lesion.tsv	结果表：外部队列（病灶级）	9bce9a9f9097dde1bb1d4d4004a9240a	604
 06_validation/data	locked_cohort_replication_v4_lesion.tsv	结果表：病灶级外部队列（v4，表达层合并）	c714c7640be1e987daa21739113f254c	604
 06_validation/data	pathology_pairing_inventory_v1.tsv	结果表：切片/RNA 配对计数	273889812db38ee674b7a1642e43077c	243
-06_validation/data	R1_delta_rho_bootstrap.tsv	结果表：四种规格的 Δρ 与患者级 bootstrap 区间	c9c8f84c05698be64bae5ec70d445a7b	766
 06_validation	locked_cohort_replication_v3.py	外部队列锁定复核（GSVA ssGSEA、病灶级 bootstrap）	bcc77dc8e90df9b1a58f8e713bdef441	6779
 06_validation	locked_cohort_replication_v4_lesion.py	病灶级外部队列：表达层合并技术重复后再评分	22574eba6c2f5468de5129975b62a1fd	5364
 06_validation	pathology_pairing_inventory.py	GDC 切片/RNA 配对元数据清单（不下载图像）	5edc49e408b060c9390f8b173f718527	4846
 06_validation	ssgsea_cohorts.R	R/GSVA ssGSEA 批处理（与主分析同一函数）	71cfa3600b3db13269b1d2173b4295b2	1008
 06_validation	ssgsea_lesion.R	病灶级矩阵的 R/GSVA ssGSEA	bbe24e6547d0ff0df68582cec03aca53	991
+07_reproduction	00_README.md	Reproduction package: scope, what is and is not reproducible	e767ff4f636a002908af31e9821b2493	2435
+07_reproduction/01_gene_set	ALMP_ID_mapping_v1.csv	Gene symbol to HGNC/Ensembl/Entrez mapping	59839181306d521a7629ed9be648275c	57211
+07_reproduction/01_gene_set	ALMP_gene_axis_assignment_v1.csv	Per-gene axis, segment and HPA basis	a64b260628d3fee1ea3d3a810a78bddf	44141
+07_reproduction/01_gene_set	ALMP_gene_set_v1.gmt	Frozen ALMP gene set (6 sets)	92b59f2e8a2e748b706db9e21a7d9fbb	6028
+07_reproduction/01_gene_set	INPUTS.md	Third-party input sources, endpoints and JSON shape	16fb7c34f3a15b7de4719499e6070305	3441
+07_reproduction/01_gene_set	P2T4_geneset_meta.tsv	Gene-set sizes actually scored	e4464c218e7848fede5e112e777fd330	182
+07_reproduction/01_gene_set	REBUILD_LOG_20261204.txt	Clean-directory rebuild log	8a497cc232eadba36a4a245b51634a70	902
+07_reproduction/01_gene_set	SEG13_BASIS.md	Origin of the author-owned segment definition	86ab8f4eb7a95d69ba0a30151499b263	979
+07_reproduction/01_gene_set	build_gene_set.py	Gene-set build script (inputs/ to rebuilt/)	ba757afb444a0dbcfe79977053876a28	6994
+07_reproduction/01_gene_set/inputs	seg13.json	Author-owned segment definition (22 core, 39 effector)	087f334190de5a6cb71b8ab26a7c950d	767
+07_reproduction/01_gene_set	verify_gene_set.py	Input-free integrity check for the frozen gene set	9e9366cabb515aa3ad7ed49aaa214258	1270
+07_reproduction/02_mcp_counter	MCPcounter_genes.txt	MCP-counter marker table, unmodified (GPL-3)	944af31812c3f2aa61526074604e1c77	5342
+07_reproduction/02_mcp_counter	MCPcounter_official.R	MCP-counter official function file (GPL-3)	9399efb73e159470bf53f9cb70543532	5830
+07_reproduction/02_mcp_counter	THIRD_PARTY_NOTICES.md	MCP-counter licence and provenance	58b7e6434a1aa58f44e5131c19befcf8	1127
+07_reproduction/02_mcp_counter	symbol_alias_fix.tsv	Symbol alias corrections kept separate from the table	8462636ef606ba8f719a1a4d2d6474b9	402
+07_reproduction/03_mr	LICENSE_REVIEW.md	Per-dataset access and redistribution review	4a8f7c92cf91f43efd56bf095c08cae4	2026
+07_reproduction/03_mr	MR_input_core_hg38_v2.tsv	53-row harmonised MR input	cce312fa3142ed7f40923c8bdd840b8a	12446
+07_reproduction/03_mr	MR_primary_core_v4_expected.tsv	Expected MR output for verification	01beab0daa68ea885aba4d0a30c22349	2182
+07_reproduction/03_mr	RUN_INSTRUCTIONS.md	MR rerun instructions and processing-record limits	713d6c149d79a4ba3eee7fd167d25e4b	1900
+07_reproduction/03_mr	merge_mr4.py	Harmonisation and outcome-SE reconstruction	f1dae310d74632b2cc8ea89c72772053	4790
+07_reproduction/03_mr	mr_primary.py	MR primary analysis script actually used	dd276311793eb65b7278b31f387c7165	8609
+07_reproduction/04_environment	ENV_NOTES.md	Environment provenance note	ad80f1aacee9f86c8ac8cd341919b2a3	738
+07_reproduction/04_environment	REVIEW_ENV_LOCK.txt	Verification environment lock (not historical)	27f4a9e5eadec38febe4072af2297b42	859
+07_reproduction	GAPS.md	Reproduction package: known gaps and limits	e7393cfc4330dc2d60725f512d791732	1195
+07_reproduction	MANIFEST.tsv	Reproduction package: internal file manifest	4f1e7111fe799e8e10db6b239f61c996	4557
+07_reproduction	SHA256SUMS.txt	Reproduction package: internal checksums	e5b5d4916644210e0fb16d55905517c7	2412
+07_reproduction	THIRD_PARTY_NOTICES.md	Reproduction package: per-component licences	fa0155a03a6422e308e5f8132e958533	1196
 99_superseded	fig5_cellline_panel_withdrawn.py	已撤：细胞系候选面板（未入稿）	329888641719e7ce17c2424cce691a0b	6472
 99_superseded	gse115978_subset_universe.py	已作废：子集宇宙实现（见 README）	6866f766bd5e82e5bdd6a97fb46591ab	6026
 .	DATA_SOURCES.md	数据来源与各队列角色	9b5721c40095df79f099a3f587977e4b	5627
-.	environment.txt	运行环境版本	323ce89321f620341cb8e061dd032668	479
 .	LICENSE	许可协议	1b14c44fe8a08c6682b2c168d7339008	1068
-.	README.md	仓库说明与版本记要	955f959beeea1e8f54756b688b054ed9	8187
+.	README.md	仓库说明与版本记要	3456cfc18f4f650564b48c6dec35a02e	9121
+.	environment.txt	运行环境版本	323ce89321f620341cb8e061dd032668	479
 .	requirements.txt	Python 依赖	aee3e57ed52e00e02bf8514d25566e0d	95

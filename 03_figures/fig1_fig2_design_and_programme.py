@@ -34,13 +34,21 @@ ax.text(0, 100, "a", fontsize=9, fontweight="bold", va="top")
 ax.text(4.2, 99.4, "Evidence hierarchy: four layers, one pre-specified audit", fontsize=7.2,
         fontweight="bold", va="top")
 
-def box(x, y, w, h, title, lines, fc, ec, fs=6.2, tfs=6.5, dy=3.4):
+def box(x, y, w, h, title, lines, fc, ec, fs=6.2, tfs=6.5, dy=3.4, line_fs=None):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.30,rounding_size=1.3",
                                 facecolor=fc, edgecolor=ec, linewidth=0.9))
     ax.text(x + w / 2, y + h - 2.4, title, ha="center", va="top", fontsize=tfs,
             fontweight="bold", color=ec)
-    ax.text(x + 1.7, y + h - 2.4 - dy, "\n".join(lines), ha="left", va="top", fontsize=fs,
-            color="#1A1A1A", linespacing=1.45)
+    if line_fs:
+        ax.text(x + 1.7, y + h - 2.4 - dy, lines[0], ha="left", va="top",
+                fontsize=line_fs.get(0, fs), color="#1A1A1A")
+        for i, ln in enumerate(lines[1:], start=1):
+            ax.annotate(ln, xy=(x + 1.7, y + h - 2.4 - dy),
+                        xytext=(0, -i * fs * 1.45), textcoords="offset points",
+                        ha="left", va="top", fontsize=line_fs.get(i, fs), color="#1A1A1A")
+    else:
+        ax.text(x + 1.7, y + h - 2.4 - dy, "\n".join(lines), ha="left", va="top", fontsize=fs,
+                color="#1A1A1A", linespacing=1.45)
 
 def arrow(x1, y1, x2, y2, c=C_GREY):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=7,
@@ -65,7 +73,7 @@ box(49, 49, 50, 13.5, "Deconvolution",
 
 box(1, 23, 30.5, 23, "Aim 1  —  decomposition",
     ["adipokine core = stromal readout", "4/4 cohorts, ρ +0.51 to +0.69",
-     "intrinsic axis: stroma-independent", "orthogonal to TMB (36 tests)"], "#EFF6F1", "#2E6B3E")
+     "intrinsic axis: 171/292 genes detected in cell lines", "orthogonal to TMB (36 tests)"], "#EFF6F1", "#2E6B3E", line_fs={2: 5.4})
 box(34.7, 23, 30.5, 23, "Aim 2  —  causal audit",
     ["MR: leptin / adiponectin / resistin", "top cis-eQTL ratio screen, 32 combinations",
      "mediation via leukocyte traits", "no supporting genetic evidence"], "#FAF0EE", C_ORANGE)
@@ -84,7 +92,7 @@ arrow(86, 48.6, 84, 46.4)
 
 ax.add_patch(Rectangle((1, 3.4), 97.9, 17.0, facecolor="#FBF7EC", edgecolor="#B08A3E",
                        linewidth=0.9, linestyle=(0, (3, 2))))
-ax.text(2.6, 18.5, "Pre-registration envelope  —  ten dated clauses, four raising a threshold and none lowering one",
+ax.text(2.6, 18.5, "Dated analysis-plan envelope  —  ten dated clauses, four raising a threshold and none lowering one",
         fontsize=6.4, fontweight="bold", color="#7A5A1E", va="top")
 ax.text(2.6, 15.3,
         "multiplicative random-effects IVW fixed as the primary analysis before any MR was run  ·  ICB downgrade criteria registered before cohort expansion\n"
@@ -98,7 +106,7 @@ for x in (14, 50, 84):
 ax2 = fig.add_subplot(gs[1])
 ax2.set_xlim(0, 10.4); ax2.set_ylim(-1.05, 1.80); ax2.axis("off")
 ax2.text(0, 1.78, "b", fontsize=9, fontweight="bold", va="top")
-ax2.text(0.42, 1.74, "Pre-registration sequence and the points at which claims were withdrawn",
+ax2.text(0.42, 1.74, "Dated analysis-plan sequence and the points at which claims were withdrawn",
          fontsize=7.2, fontweight="bold", va="top")
 
 CLAUSES = [

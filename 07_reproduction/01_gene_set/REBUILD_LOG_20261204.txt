@@ -1,0 +1,17 @@
+ALMP gene-set rebuild — clean-directory verification
+run at 2026-12-04 02:20:20
+working copy: C:\Rtmp\public_rebuild
+inputs: seg13.json (author-owned, from the public package) + 7 third-party JSONs supplied locally from the review candidate
+exit code: 0
+--- stdout (tail) ---
+  IL6        方案点名内在轴，但 HPA 显示脂肪高度富集  脂肪=187.7 比值=6.04
+  CD36       方案点名内在轴，但 HPA 显示脂肪高度富集  脂肪=1439.4 比值=19.06
+
+saved axis assignment
+saved main table
+saved GMT: {'SEG1_ADIPOKINE_CORE': 22, 'SEG2_LIPID_PATHWAY': 262, 'SEG3_EXECUTOR': 39, 'ALMP_COMPOSITIONAL_AXIS': 16, 'ALMP_TUMOR_INTRINSIC_AXIS': 292, 'ALMP_ALL_308': 308}
+--- stderr ---
+(none)
+frozen  SHA-256: c69e378c3201f4ab27e4066d00b9e7704ed599e2f8553bb2045cd8caad3db9ba
+rebuilt SHA-256: c69e378c3201f4ab27e4066d00b9e7704ed599e2f8553bb2045cd8caad3db9ba
+identical: True
