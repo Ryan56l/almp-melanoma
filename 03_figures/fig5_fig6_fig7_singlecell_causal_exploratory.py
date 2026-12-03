@@ -252,6 +252,11 @@ axd.text(83, 45, "b: null", fontsize=4.7, color="#777777", rotation=48)
 axd.text(50, 8, "Indirect effect 95% CI includes 0\nBarton 2021, UK Biobank only\n(no overlap with MVP)",
          fontsize=4.7, ha="center", va="top", color="#444444", linespacing=1.55)
 
+# 面板字母（b–d）：脚本内绘制，替换依赖后处理的做法
+for ax, letter in ((axb, "b"), (axc, "c"), (axd, "d")):
+    ax.text(-0.10, 1.20, letter, transform=ax.transAxes, fontsize=9.0,
+            fontweight="bold", va="top", ha="left", clip_on=False)
+
 fig.savefig(os.path.join(OUT, "fig7bcd_causal_audit.pdf"))
 fig.savefig(os.path.join(OUT, "fig7bcd_causal_audit.png"), dpi=300)
 plt.close(fig)

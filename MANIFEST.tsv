@@ -46,7 +46,7 @@ directory	file	description	md5	bytes
 03_figures	fig3_decomposition.py	图 3（2026-10-23 重建）	d17ca9d74e35c3bc924cdd0db3496bab	16034
 03_figures	fig4_group.py	图 4 六面板组版（a–e + f：Δρ 及患者级区间）	f3c44b4b4e5eec28860a9226e6dd94dd	17755
 03_figures	fig4f_delta_rho.py	图 4 面板 f 单页版（Δρ 森林图）	7c9baac9a5bcba29ba2c3cfb513a4bde	3431
-03_figures	fig5_fig6_fig7_singlecell_causal_exploratory.py	图 5、图 6、图 7	a3361f30ea4624e22c0d059fe5d55062	18667
+03_figures	fig5_fig6_fig7_singlecell_causal_exploratory.py	图 5、图 6、图 7	e9cdec7914df7ff7aa7fa946a05832c3	18944
 03_figures	figS1_cellline_audited.py	Figure S1（六面板）	8fc0e52217ff502ef7c41707aaaa1791	11183
 03_figures	figS2_two_cohort_scRNA.py	Figure S2（四面板，肿瘤 ID 口径与 q 值）	677c92876881a6c6e53978d4bca1a5bd	7781
 03_figures	figS3_pre_registration_timeline.py	Figure S3 SAP 时间线（按台账重绘）	06fac36f054280205e2354210ae0ca5f	3459
