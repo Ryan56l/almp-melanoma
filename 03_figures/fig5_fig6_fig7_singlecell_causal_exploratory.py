@@ -348,6 +348,11 @@ axd.text(0.5, 1.03, "ratio-screen p = 0.033 · heterogeneity 0.998 · PP.H4 0.81
 for sp in ("top", "right"):
     axd.spines[sp].set_visible(False)
 
+# 面板字母：直接在绘图时写入，避免依赖后处理叠加
+for ax, letter in ((axa, "a"), (axb, "b"), (axc, "c"), (axd, "d")):
+    ax.text(-0.085, 1.16, letter, transform=ax.transAxes, fontsize=9.0,
+            fontweight="bold", va="top", ha="left", clip_on=False)
+
 fig.savefig(os.path.join(OUT, "fig8_exploratory.pdf"))
 fig.savefig(os.path.join(OUT, "fig8_exploratory.png"), dpi=300)
 plt.close(fig)
