@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the version of the analysis code you used."
 title: "Gene-set scoring and the ranking background shape associations with fibroblast-related RNA in melanoma (analysis code)"
 type: software
-version: "2.0.0"
-repository-code: "https://github.com/Ryan56l/almp-melanoma/tree/v2.0.0"
+version: "2.0.1"
+repository-code: "https://github.com/Ryan56l/almp-melanoma/tree/v2.0.1"
 authors:
   - family-names: "Liu"
     given-names: "Chenrui"
