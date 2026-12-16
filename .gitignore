@@ -1,0 +1,14 @@
+inputs/
+expected/
+logs/
+*.gz
+*.zip
+*.xlsx
+*.docx
+*.pdf
+*.RData
+.Rhistory
+__pycache__/
+supplementary/
+results/
+.env

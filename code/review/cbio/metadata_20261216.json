@@ -1,0 +1,16 @@
+{
+  "molecularProfileId": "skcm_tcga_rna_seq_v2_mrna",
+  "studyId": "skcm_tcga",
+  "datatype": "CONTINUOUS",
+  "molecularAlterationType": "MRNA_EXPRESSION",
+  "name": "mRNA expression (RNA Seq V2 RSEM)",
+  "sampleListId": "skcm_tcga_rna_seq_v2_mrna",
+  "sampleCount": 472,
+  "checked_utc": "2026-12-16T10:52:58.072203+00:00",
+  "n_unique": 472,
+  "sorted_digest": "cb00a5fdf82532889981703f58c093528b515e5e45454566b0d0b6f2a0f59f44",
+  "order_digest": "3ed4265283994b51a4d12bee65e826dbe303a691a63f5fc111b42fa7579eca53",
+  "same_set": true,
+  "same_order": true,
+  "archived_sorted_digest": "cb00a5fdf82532889981703f58c093528b515e5e45454566b0d0b6f2a0f59f44"
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Gene-set scoring and the ranking background shape associations with fibroblast-related RNA in melanoma (analysis code)",
+  "description": "<p>Analysis code for a secondary study of public melanoma transcriptomes. The workflow compares nested gene sets, single-sample gene set enrichment and mean expression scores, ranking backgrounds, RNA reference sources and microarray scales. It includes computational checks for TCGA-SKCM and GEO series GSE65904, GSE46517 and GSE72056. The release omits individual-level files and the full KEGG-derived lists. Exact replay requires additional authorised inputs. See code/RIGHTS.md for the two MSigDB 2025.1.Hs records distributed under CC BY 4.0.</p>",
+  "creators": [
+    {
+      "name": "Liu, Chenrui"
+    },
+    {
+      "name": "Long, Rong"
+    },
+    {
+      "name": "Wang, Pengjie"
+    },
+    {
+      "name": "Yang, Wenyi"
+    },
+    {
+      "name": "Shi, Wei"
+    },
+    {
+      "name": "Zhu, Chenshao"
+    },
+    {
+      "name": "Yang, Ying"
+    },
+    {
+      "name": "Chen, Nan"
+    }
+  ],
+  "license": "mit-license",
+  "upload_type": "software",
+  "version": "v2.0.0",
+  "keywords": [
+    "melanoma",
+    "transcriptomics",
+    "gene set enrichment",
+    "sensitivity analysis",
+    "reproducibility"
+  ]
+}

@@ -1,0 +1,6 @@
+rule	pool	n_variable_only	lower_tail_expanded	max_constant_per_draw	max_balance_error
+pooled	expanded	1459	289	5	0.0
+primary	expanded	3147	602	1	0.0
+primary	outside	5000	NA	0	0.0
+primary	within	5000	NA	0	0.0
+variance	expanded	1607	28	5	0.0
