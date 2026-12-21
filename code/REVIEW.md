@@ -1,6 +1,8 @@
+For v18 start with START_HERE_v18.md in the parent directory. Figure numbers below describe the baseline output.
+
 # Reproducing the melanoma analyses
 
-Extract Additional file 1.zip and Additional file 2.zip into the same directory. You should have sibling folders named supplementary and code. Run these PowerShell commands in their parent. Each output path must be new. On other systems adapt paths and locale settings. All computation is local. Only optional acquisition and API checks require network access. Check both SHA256SUMS.txt files before analysis.
+Extract Additional file 2 (the ZIP containing code and tables) once. Additional file 1 is an Excel workbook and is not required to run these commands. You should have sibling folders named supplementary and code. Run these PowerShell commands in their parent. Each output path must be new. On other systems adapt paths and locale settings. All computation is local. Only optional acquisition and API checks require network access. Check both SHA256SUMS.txt files before analysis.
 
 ## 1. Reproduce the paired tests without expression data
 
