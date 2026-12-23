@@ -52,17 +52,26 @@ def fig1():
             if t:a.text(x+t/2,i,str(t),color='white' if col!=light else navy,va='center',ha='center',weight='bold',fontsize=8.6)
             x+=t
     title(f,.557,'B   With the same count, what fraction of shared cases remained?')
-    a=axx(f,[.159,.32,.79,.191],(40,105),10,'Original shared cases retained (%)')
+    a=axx(f,[.159,.32,.79,.191],(0,105),20,'Original shared cases retained (%)')
     for i,c in enumerate(cs):
         d=bc.query('project==@c and equal==True').sort_values('retention')
         # 同一横坐标或相邻极近的点分层，横坐标始终为精确留存率。
+        # 检查各项目全部签名，不得漏掉低留存率的点。
+        assert len(d)==(19,17,16)[i]
+        assert d.retention.between(0,1).all()
+        if c=='R':
+            low=d.loc[d.signature=='HALLMARK_ESTROGEN_RESPONSE_EARLY','retention']
+            assert len(low)==1 and np.isclose(low.iloc[0],1/7)
         placed=[]
         for r in sorted(100*d.retention):
             for offset in [0,-.16,.16,-.32,.32,-.48,.48]:
-                if all((r-x)**2+(6.5*(offset-y))**2>.99**2 for x,y in placed):break
+                if all((r-x)**2+(7.45*(offset-y))**2>1.175**2 for x,y in placed):break
+            else:
+                raise ValueError('Overlapping points in Fig 1B')
+            assert a.get_xlim()[0]<=r<=a.get_xlim()[1] and -.5<i+offset<2.5
             placed.append((r,offset))
-            a.scatter(r,i+offset,color=orange if r<100 else teal,s=22,edgecolors='white',linewidth=.4,clip_on=False)
-        a.text(41,i,f'{len(d)} sets',ha='left',va='center',fontsize=8.5,color=grey)
+            a.scatter(r,i+offset,color=orange if r<100 else teal,s=18,edgecolors='white',linewidth=.4,clip_on=False)
+        a.text(1,i,f'{len(d)} sets',ha='left',va='center',fontsize=8.5,color=grey)
     title(f,.2,'C   COAGULATION signature, selected as an illustration')
     labs=['Project','Shared before','Retained','Left','Entered','Shared after']
     locs=[.031,.316,.49,.624,.754,.893]
