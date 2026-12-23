@@ -1,0 +1,40 @@
+{
+  "title": "Tumour sample selection across expression workflows: gene set membership and ranking background (analysis code)",
+  "description": "<p>Version 3.0.0 contains analysis and figure code for paired pancreatic, kidney and colorectal tumour expression studies. It examines how adding a third gene inventory changes the sample lists from two existing workflows. It includes fixed-membership comparisons, equal-size controls, a post hoc update of membership, aggregate tables and independent implementation checks. Individual-level files and third-party gene sets are excluded. See the README for the source inventories and steps to reproduce the results.</p><p>This major release extends the earlier gene scoring work to different datasets and a different analytical question. The earlier melanoma analyses remain available in the prior versions.</p>",
+  "creators": [
+    {
+      "name": "Liu, Chenrui"
+    },
+    {
+      "name": "Long, Rong"
+    },
+    {
+      "name": "Wang, Pengjie"
+    },
+    {
+      "name": "Yang, Wenyi"
+    },
+    {
+      "name": "Shi, Wei"
+    },
+    {
+      "name": "Zhu, Chenshao"
+    },
+    {
+      "name": "Yang, Ying"
+    },
+    {
+      "name": "Chen, Nan"
+    }
+  ],
+  "license": "mit-license",
+  "upload_type": "software",
+  "version": "v3.0.0",
+  "keywords": [
+    "transcriptomics",
+    "gene set enrichment",
+    "gene coverage",
+    "reproducibility",
+    "tumour sample selection"
+  ]
+}

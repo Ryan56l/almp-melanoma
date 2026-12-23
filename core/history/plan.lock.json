@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-23T12:11:36.665466+00:00",
+  "sha256": {
+    "ALMP_v19_1_20261223/01_plan.md": "08e6a405596b920ff23106d40eb1d756d2e3f0be5789d9fb19bc36559c29e620",
+    "ALMP_v19_third_dataset_F2_20261223/freeze.json": "5292f550c4a4c1afcd6208fb92e30152188e593cc7ff7e503e07f0e754f6b0af",
+    "ALMP_v19_third_dataset_F2_20261223/10_protocol.md": "ecfac63574c9f5b6519433a16029f6e0cf68a59fb0e080b56f4fded42877d3e2",
+    "ALMP_v19_third_dataset_F2_20261223/P/scores.npz": "52e89cf39a18837473927049e4927373b28b952341c761eb349d3423467d444f",
+    "ALMP_v19_third_dataset_F2_20261223/P/data.npz": "326ff25d89848ce8127bd71becdac832f77857483074bfe141b12006948ad3dc",
+    "ALMP_v19_third_dataset_F2_20261223/P/signatures.tsv": "877ae735a0207b7a021a007d8b1a066a17d0ae4de46370375ac71f992a724a29",
+    "ALMP_v19_third_dataset_F2_20261223/K/scores.npz": "be3361635b41810ecf99d7be92df422101d39bfb2824f34928318d4f37d47669",
+    "ALMP_v19_third_dataset_F2_20261223/K/data.npz": "cf15dd07bd65f7d92d43d3b6e0702a67ef8c2c8da27aa9adf34da8d17fc100c8",
+    "ALMP_v19_third_dataset_F2_20261223/K/signatures.tsv": "f3d9b15a75c153c6662ea1913df3d779d0e1e44b2ba18fccfba4314b29df9dbc",
+    "ALMP_v19_third_dataset_F2_20261223/R/scores.npz": "8bdb6fd88c9aeed1367bf03ae2dbf2dda19dfe31b504ce90396de106cf667316",
+    "ALMP_v19_third_dataset_F2_20261223/R/data.npz": "b6ec905eca364f3ea39aafea3431ea4a5c63c953102520997ecf5c3e9fc07a4a",
+    "ALMP_v19_third_dataset_F2_20261223/R/signatures.tsv": "b022be05e639cab68a69e69d458399487785219281194733733bfe060b1ccb4f"
+  }
+}

@@ -1,0 +1,4 @@
+project	paired	left_rows	right_rows	identical_expression_values	intersection2	intersection3	wide	third_inventory	wide_inventory	U3_outside_W	unique_M2_outside_W	exact_M3_comparisons
+P	140	59361	60483	16778160	32203	11270	17503	12432	20486	0	74	300
+K	110	59361	60483	13182840	32203	11270	17503	12432	20486	0	74	300
+R	54	39376	39376	4252608	39376	12330	19918	12432	20486	0	92	300
